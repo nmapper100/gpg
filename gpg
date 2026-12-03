@@ -1,0 +1,116 @@
+sudo apt install gnupg
+gpg --version
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+gpg --full-generate-key
+gpg --list-keys
+gpg --list-secret-keys
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+encrypt
+gpg --armor --detach-sign assignment.txt
+
+verify
+gpg --verify assignment.txt.asc assignment.txt
+
+
+
+export
+gpg --armor --export your-email@example.com > public-key.asc
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+1. Sender generates a key pair
+   gpg --full-generate-key
+2. Sender creates a document
+   echo "My original assignment" > assignment.txt
+3. Sender signs the document
+   gpg --armor --detach-sign assignment.txt
+4. Sender exports their public key
+   gpg --armor --export sender@example.com > sender-public.asc
+5. Sender shares three files with receiver
+   - assignment.txt
+   - assignment.txt.asc
+   - sender-public.asc
+6. Receiver imports the public key
+   gpg --import sender-public.asc
+7. Receiver checks the fingerprint
+   gpg --fingerprint sender@example.com
+   
+   
+   The receiver compares it with the sender's independently communicated fingerprint.
+8. Receiver verifies the signature
+   gpg --verify assignment.txt.asc assignment.txt
